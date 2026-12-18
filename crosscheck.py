@@ -4,10 +4,10 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "scripts")
-import sector
+sys.path.insert(0, "tests")
+import sector_ref
 
-RING = sector.WHEELS["eu"]
+RING = sector_ref.WHEELS["eu"]
 POS = {v: i for i, v in enumerate(RING)}
 
 
@@ -26,7 +26,7 @@ for delta in (0.01, 0.02, 0.04):
         vals = case(7, delta, width)
         counts = np.bincount(np.fromiter((POS[v] for v in vals), dtype=np.int32, count=len(vals)),
                              minlength=37).astype(np.int64)
-        mine = sector._scan(counts, len(vals), 37, [3, 5, 7, 9])[0]
+        mine = sector_ref._scan(counts, len(vals), 37, [3, 5, 7, 9])[0]
         out = subprocess.run([sys.executable, "scripts/analyze.py", "--mode", "standard",
                               "--profile", "eu", "--tests", "sector", "--draws", "99",
                               "--sector-null", "uniform", "--spins", " ".join(vals)],
@@ -38,3 +38,4 @@ for delta in (0.01, 0.02, 0.04):
         ok = abs(mine - t["llr"]) < 1e-6
         print(delta, width, "mine", round(mine, 6), "theirs", round(t["llr"], 6),
               "windows", t["windows"], "MATCH" if ok else "MISMATCH")
+

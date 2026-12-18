@@ -69,8 +69,9 @@ python scripts/analyze.py --mode standard --profile eu --freq-profile baseline -
 
 ## Эталонные реализации
 
-`scripts/sector.py` — независимая реализация скан-статистика. CLI её не использует; она существует, чтобы сверять нативную ветку (`crosscheck.py`).
+`tests/sector_ref.py` — независимая реализация скан-статистика. CLI её не использует; она существует, чтобы сверять нативную ветку (`crosscheck.py`).
 
 ## Лицензия
 
 MIT.
+
